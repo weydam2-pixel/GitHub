@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Tribunal do Amor & do LoL</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #0a1a2a, #05080f);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f0e6d2;
+    text-align: center;
+}
+
+/* TELA DE INÍCIO */
+.start-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #0a1a2a, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    cursor: pointer;
+}
+
+.start-box {
+    border: 2px solid #c89b3c;
+    padding: 40px;
+    border-radius: 16px;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 0 40px rgba(200,155,60,0.4);
+}
+
+.start-box h1 {
+    color: #c89b3c;
+    margin-bottom: 10px;
+}
+
+.start-box p {
+    color: #d0c6b2;
+}
+
+/* CONTEÚDO NORMAL */
+.container {
+    max-width: 960px;
+    margin: auto;
+    padding: 20px;
+}
+
+.imagem-box {
+    position: relative;
+    display: inline-block;
+}
+
+.imagem-box img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+}
+
+/* BOTÕES */
+.area-botoes {
+    position: absolute;
+    right: 90px;
+    bottom: 280px;
+    display: flex;
+    gap: 18px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid #c89b3c;
+    color: #f0e6d2;
+    background: linear-gradient(145deg, #0a323c, #051a1f);
+}
+
+.autorizar {
+    background: linear-gradient(145deg, #1e6f5c, #144d40);
+}
+
+.negar {
+    background: linear-gradient(145deg, #6b1d1d, #3a0f0f);
+}
+
+/* OVERLAY FINAL */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 9999;
+}
+
+.overlay img {
+    max-width: 90%;
+    border-radius: 16px;
+    transform: scale(0.6) translateY(40px);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.175,0.885,0.32,1.2), opacity 0.4s ease;
+}
+
+.overlay.mostrar {
+    visibility: visible;
+    opacity: 1;
+}
+
+.overlay.mostrar img {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE INÍCIO -->
+<div class="start-screen" id="start">
+    <div class="start-box">
+        <h1>⚖️ Tribunal do Amor ⚖️</h1>
+        <p>Toque para iniciar o julgamento</p>
+        <p>🔊 Som ativado</p>
+    </div>
+</div>
+
+<div class="container">
+    <h1>⚖️ Tribunal do Amor & do LoL ⚖️</h1>
+    <p>Réu: <strong>Luis</strong> | Juíza Suprema: <strong>Glenda</strong></p>
+
+    <div class="imagem-box">
+        <img src="thresh-glenda-luis.png">
+
+        <div class="area-botoes">
+            <button class="negar" id="negar">Negar</button>
+            <button class="autorizar" id="autorizar">Autorizar</button>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="fechar()">
+    <img src="luis-livre.png">
+</div>
+
+<audio id="vitoria" preload="auto">
+    <source src="https://www.myinstants.com/media/sounds/league-of-legends-victory.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const start = document.getElementById("start");
+const vitoria = document.getElementById("vitoria");
+const negar = document.getElementById("negar");
+const autorizar = document.getElementById("autorizar");
+const overlay = document.getElementById("overlay");
+
+/* PRIMEIRO TOQUE — LIBERA SOM */
+start.addEventListener("click", () => {
+    vitoria.play().catch(()=>{});
+    start.style.display = "none";
+});
+
+/* NEGAR FOGE */
+negar.addEventListener("mouseover", () => {
+    negar.style.position = "fixed";
+    negar.style.left = Math.random() * (window.innerWidth - 180) + "px";
+    negar.style.top = Math.random() * (window.innerHeight - 80) + "px";
+});
+
+/* AUTORIZAR */
+autorizar.addEventListener("click", () => {
+    overlay.classList.add("mostrar");
+    vitoria.currentTime = 0;
+    vitoria.play();
+});
+
+/* FECHAR */
+function fechar() {
+    overlay.classList.remove("mostrar");
+}
+</script>
+
+</body>
+</html>
